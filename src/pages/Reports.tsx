@@ -23,7 +23,9 @@ const Reports = () => {
     setLoading(false);
   };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    load();
+  }, []);
 
   const handleNew = async () => {
     const id = newId();

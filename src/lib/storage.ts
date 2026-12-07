@@ -1,9 +1,16 @@
 import { get, set, del, keys } from "idb-keyval";
 import { z } from "zod";
 import type { Report } from "@/types/report";
+import { getStorageLimitConfig } from "@/lib/storageLimit";
 
 const PREFIX = "report:";
-const MAX_IMPORT_BYTES = 50 * 1024 * 1024; // 50 MB
+const MIN_IMPORT_BYTES = 50 * 1024 * 1024; // 50 MB minimum floor
+
+/** Returns the import size cap in bytes, scaling with the user's configured storage limit. */
+export function getMaxImportBytes(): number {
+  const configuredBytes = getStorageLimitConfig().warnLimitMb * 1024 * 1024;
+  return Math.max(MIN_IMPORT_BYTES, configuredBytes);
+}
 const MAX_REPORTS_PER_IMPORT = 1000;
 const MAX_EQUIPMENTS_PER_REPORT = 500;
 const MAX_PHOTOS_PER_EQUIPMENT = 100;
@@ -90,9 +97,10 @@ export async function exportAllReports(): Promise<string> {
 }
 
 export async function importReports(json: string): Promise<number> {
-  // Hard byte cap to prevent storage exhaustion via huge payloads
-  if (new Blob([json]).size > MAX_IMPORT_BYTES) {
-    throw new Error(`Arquivo excede o limite de ${MAX_IMPORT_BYTES / (1024 * 1024)} MB`);
+  // Cap scales with the user's configured storage limit (min 50 MB)
+  const maxImportBytes = getMaxImportBytes();
+  if (new Blob([json]).size > maxImportBytes) {
+    throw new Error(`Arquivo excede o limite de ${Math.round(maxImportBytes / (1024 * 1024))} MB`);
   }
   let data: unknown;
   try {

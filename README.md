@@ -1,26 +1,24 @@
 # 📱 NeonTech Reports — Relatórios Técnicos Offline
 
-**Versão Atual: 1.1.0** | **Android versionCode: 2**
+**Versão Atual: 1.2.0** | **Android versionCode: 3**
 
 Aplicativo móvel e web para geração de **relatórios técnicos com fotos**, dados de clientes e equipamentos. Funciona **100% offline**, salva todos os dados na memória do próprio celular e exporta relatórios formatados diretamente em **PDF**, prontos para envio via WhatsApp ou E-mail.
 
 ---
 
-## 🌟 Novidades da Versão 1.1.0
+## 🌟 Novidades da Versão 1.2.0
 
-- 📄 **Geração de PDF por Equipamento Individual**:
-  - Agora é possível emitir laudos técnicos focados exclusivamente em uma única máquina, contendo o cabeçalho oficial, dados do cliente, laudo do equipamento selecionado, suas fotos e campo de assinaturas.
-- ⚡ **Botão Direto no Card do Equipamento**:
-  - Cada equipamento no editor possui o botão dedicado `PDF do Equipamento` para emissão imediata em 1 clique.
-- 📑 **Novo Painel de Exportação (`PdfExportDialog`)**:
-  - Ao clicar no botão principal `GERAR PDF`, é exibido um modal moderno com opções para:
-    1. **Relatório Geral Completo**: unifica todos os equipamentos em um único documento.
-    2. **Relatório por Equipamento Individual**: lista interativa com os equipamentos cadastrados para exportação individual.
-    3. **Gerar Todos Separados**: gera automaticamente um PDF para cada equipamento em lote.
-- 🚀 **Atalho Rápido na Tela Inicial**:
-  - Cada card de relatório na tela inicial agora possui um botão direto `PDF` para exportação rápida sem precisar abrir o editor.
+- ⚙️ **Armazenamento Configurável pelo Usuário**:
+  - Agora é possível alterar pelo próprio aplicativo o limite de espaço reservado para armazenamento conforme a necessidade do dia a dia (botão **`Alterar`** no painel `ARMAZENAMENTO`).
+  - **Atalhos rápidos** com um toque (`250 MB`, `500 MB`, `1 GB`, `2 GB`, `5 GB`, `10 GB`), **entrada numérica personalizada** (de `50 MB` até `100 GB` em `MB` ou `GB`), **ajuste fino por slider** e opção para restaurar o padrão (`500 MB`).
+  - Os alertas visuais (amarelo em **75%** e vermelho em **90%**) e o limite máximo aceito para **importação de backups JSON** (mínimo de 50 MB) se ajustam automaticamente ao limite escolhido.
 - 🔄 **Atualização Segura sem Perda de Dados**:
-  - O instalador Android foi atualizado para `versionCode 2` mantendo a assinatura e o `applicationId` (`com.neontech.reports`), garantindo que o Android preserve 100% dos dados salvos no celular ao atualizar.
+  - O instalador Android foi atualizado para `versionCode 3` (`versionName: "1.2.0"`), mantendo a assinatura e o `applicationId` (`com.neontech.reports`), preservando 100% dos relatórios, clientes, equipamentos e fotos já salvos no celular.
+
+### Novidades anteriores (Versão 1.1.0)
+
+- 📄 **Geração de PDF por Equipamento Individual**: laudos técnicos focados em uma única máquina com cabeçalho oficial, dados do cliente, laudo, fotos e campo de assinaturas.
+- ⚡ **Botão Direto no Card do Equipamento** (`PDF do Equipamento`), **Painel de Exportação (`PdfExportDialog`)** com geração individual e em lote, e atalho rápido `PDF` na tela inicial.
 
 ---
 
@@ -46,24 +44,28 @@ O projeto une tecnologias modernas de desenvolvimento web à capacidade de compi
    - Nenhum dado depende de servidores externos ou conexão com a internet.
    - Os relatórios e fotos ficam salvos no banco de dados local do celular (**IndexedDB**).
 
-2. **Criação do Relatório:**
+2. **Controle Flexível de Armazenamento:**
+   - O painel **`ARMAZENAMENTO`** na tela inicial mostra o uso atual em relação ao limite definido e à cota estimada pelo dispositivo.
+   - Toque em **`Alterar`** para definir o espaço de trabalho ideal (por atalhos rápidos, valor numérico em `MB`/`GB` ou slider) conforme o volume de relatórios e fotos do dia a dia.
+
+3. **Criação do Relatório:**
    - Dados do cliente com máscara automática de **CPF/CNPJ**.
    - Data do serviço editável e identificação do técnico responsável.
    - Lista dinâmica de equipamentos com diagnósticos, peças trocadas e status (Operacional, Atenção, Crítico, Inoperante).
 
-3. **Captura e Otimização de Fotos:**
+4. **Captura e Otimização de Fotos:**
    - Aciona a câmera do celular diretamente pelo aplicativo.
    - Reduz automaticamente o tamanho da imagem antes de salvar, economizando espaço e acelerando a geração do PDF.
 
-4. **Exportação e Compartilhamento de PDF:**
+5. **Exportação e Compartilhamento de PDF:**
    - **Relatório Completo**: gera um documento unificado contendo o cabeçalho técnico, dados do cliente e todos os equipamentos com diagnósticos e fotos.
    - **Relatório Individual por Equipamento**: gera um PDF exclusivo para o equipamento selecionado (com seus dados cadastrais, laudo e fotos específicas), ideal para enviar laudos individuais para cada máquina ou setor.
    - **Geração Direta no Card**: cada equipamento possui seu próprio botão "PDF do Equipamento" para emissão em 1 clique.
    - **Geração em Lote**: opção para gerar e baixar todos os relatórios individuais de uma só vez ("Gerar Todos Separados").
    - No celular, aciona o menu nativo do Android para envio imediato via WhatsApp, E-mail ou Drive.
 
-5. **Backup de Segurança:**
-   - Permite exportar e importar todos os dados salvos em um arquivo `.json` a qualquer momento.
+6. **Backup de Segurança:**
+   - Permite exportar e importar todos os dados salvos em um arquivo `.json` a qualquer momento (respeitando o limite configurado pelo usuário, com piso mínimo de 50 MB).
 
 ---
 
@@ -71,7 +73,7 @@ O projeto une tecnologias modernas de desenvolvimento web à capacidade de compi
 
 ```text
 neon-report-hub/
-├── NeonTech_Reports_v1.1.0_Atualizacao.apk  # APK de atualização pronto para instalar no celular
+├── NeonTech_Reports_v1.2.0_Atualizacao.apk  # APK de atualização pronto para instalar no celular
 │
 ├── android/                 # Projeto nativo Android compilável no Android Studio
 │   ├── app/
@@ -81,17 +83,19 @@ neon-report-hub/
 │
 ├── src/
 │   ├── components/          # Componentes visuais
-│   │   ├── AppHeader.tsx         # Cabeçalho com backup e navegação
-│   │   ├── EquipmentCard.tsx     # Card de equipamento com fotos e botão de PDF individual
-│   │   ├── PdfExportDialog.tsx   # Modal de escolha de exportação (Completo / Por Equipamento)
-│   │   └── StorageUsagePanel.tsx # Indicador visual de consumo do IndexedDB
+│   │   ├── AppHeader.tsx            # Cabeçalho com backup e navegação
+│   │   ├── EquipmentCard.tsx        # Card de equipamento com fotos e botão de PDF individual
+│   │   ├── PdfExportDialog.tsx      # Modal de escolha de exportação (Completo / Por Equipamento)
+│   │   ├── StorageLimitSettings.tsx # Modal para alterar limite de armazenamento (atalhos, MB/GB, slider)
+│   │   └── StorageUsagePanel.tsx    # Indicador visual de consumo e limite configurado
 │   ├── lib/
 │   │   ├── pdf.ts           # Geração de PDF (completo ou por equipamento) e nativo Share
 │   │   ├── storage.ts       # Gravação local (IndexedDB) e backup JSON
+│   │   ├── storageLimit.ts  # Persistência, validação e formatação do limite de armazenamento
 │   │   ├── image.ts         # Compressão automática de fotos
 │   │   └── utils.ts         # Utilitários e máscaras (CPF/CNPJ)
 │   ├── pages/
-│   │   ├── Reports.tsx      # Tela inicial: lista de relatórios, backups e exportação rápida
+│   │   ├── Reports.tsx      # Tela inicial: lista de relatórios, armazenamento, backups e PDF rápido
 │   │   └── ReportEditor.tsx # Formulário de edição completa do relatório
 │   ├── types/
 │   │   └── report.ts        # Modelos de dados e tipos TypeScript
@@ -99,7 +103,7 @@ neon-report-hub/
 │   └── main.tsx             # Ponto de entrada React
 │
 ├── capacitor.config.ts      # Configuração do Capacitor para Android
-├── package.json             # Dependências, scripts e versão (1.1.0)
+├── package.json             # Dependências, scripts e versão (1.2.0)
 └── vite.config.ts           # Configuração de build do Vite
 ```
 
@@ -168,14 +172,14 @@ Se preferir utilizar a interface do Android Studio:
 
 > [!IMPORTANT]
 > **NÃO DESINSTALE O APLICATIVO ANTERIOR DO CELULAR!**
-> O Android foi configurado com o mesmo `applicationId` (`com.neontech.reports`) e chave de assinatura, com versão incremental (`versionCode: 2`, `versionName: "1.1.0"`). Quando você instala o novo `.apk` por cima da versão existente, o sistema operacional realiza uma **atualização em lote** e preserva **100% de todos os relatórios, clientes, equipamentos e fotos salvos no IndexedDB**.
+> O Android foi configurado com o mesmo `applicationId` (`com.neontech.reports`) e chave de assinatura, com versão incremental (`versionCode: 3`, `versionName: "1.2.0"`). Quando você instala o novo `.apk` por cima da versão existente, o sistema operacional realiza uma **atualização em lote** e preserva **100% de todos os relatórios, clientes, equipamentos e fotos salvos no IndexedDB**.
 
 #### Passo a passo da atualização:
 
 1. **(Opcional - Medida de Segurança adicional)**:
    - No celular, abra o aplicativo atual e toque no botão **`Backup`** na tela inicial para baixar uma cópia de segurança em arquivo `.json`.
 2. **Copie o arquivo APK atualizado para o celular**:
-   - Utilize o arquivo [`NeonTech_Reports_v1.1.0_Atualizacao.apk`](./NeonTech_Reports_v1.1.0_Atualizacao.apk) presente na raiz deste projeto (ou o `app-debug.apk` da pasta `android/app/build/outputs/apk/debug/`).
+   - Utilize o arquivo [`NeonTech_Reports_v1.2.0_Atualizacao.apk`](./NeonTech_Reports_v1.2.0_Atualizacao.apk) presente na raiz deste projeto (ou o `app-debug.apk` da pasta `android/app/build/outputs/apk/debug/`).
    - Envie para o aparelho via WhatsApp, Telegram, Google Drive ou cabo USB.
 3. **Inicie a instalação**:
    - No celular, toque no arquivo `.apk`.
@@ -183,4 +187,4 @@ Se preferir utilizar a interface do Android Studio:
      > *"Deseja instalar uma atualização para este app? Seus dados existentes não serão perdidos."*
    - Toque em **`Atualizar`** (ou **`Instalar`**).
 4. **Pronto**:
-   - Abra o **NeonTech Reports**. Todos os relatórios anteriores continuarão salvos e disponíveis, e as novas funcionalidades de geração de PDF por equipamento individual estarão prontas para uso.
+   - Abra o **NeonTech Reports**. Todos os relatórios anteriores continuarão salvos e disponíveis, e a nova configuração de armazenamento ajustável já estará disponível na tela inicial.
